@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katrina Dimpoy — Virtual Assistant & Operations Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFFBF5;
+  --bg2: #F5EEE3;
+  --bg3: #EDE3D4;
+  --espresso: #1C1208;
+  --mocha: #3D2B14;
+  --warm-gray: #7A6A52;
+  --accent: #C4873A;
+  --accent-light: #F0D9B5;
+  --accent-dark: #8C5E22;
+  --cream: #FFF7EC;
+  --border: rgba(60,35,10,0.12);
+  --border-strong: rgba(60,35,10,0.22);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--espresso); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 400; line-height: 1.7; font-size: 16px; overflow-x: hidden; }
+
+/* SCROLL PROGRESS */
+#progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); width: 0%; z-index: 999; transition: width 0.1s linear; }
+
+/* NAV */
+nav { position: fixed; top: 3px; left: 0; right: 0; z-index: 100; padding: 18px 48px; display: flex; justify-content: space-between; align-items: center; transition: all 0.4s ease; }
+nav.scrolled { background: rgba(255,251,245,0.95); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 14px 48px; }
+.nav-logo { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 500; color: var(--espresso); letter-spacing: 0.02em; }
+.nav-logo span { color: var(--accent); font-style: italic; }
+.nav-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--espresso); color: var(--bg); padding: 10px 22px; border-radius: 100px; font-size: 0.82rem; font-weight: 500; text-decoration: none; letter-spacing: 0.04em; transition: all 0.3s; }
+.nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 100px 48px 60px; max-width: 1200px; margin: 0 auto; position: relative; }
+.hero-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-light); color: var(--accent-dark); padding: 8px 18px; border-radius: 100px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 36px; width: fit-content; }
+.hero-tag::before { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+.hero-headline { font-family: 'Fraunces', serif; font-size: clamp(3rem, 6.5vw, 5.5rem); line-height: 1.05; font-weight: 300; color: var(--espresso); margin-bottom: 28px; max-width: 860px; }
+.hero-headline em { font-style: italic; color: var(--accent); }
+.hero-sub { font-size: clamp(1rem, 1.8vw, 1.2rem); color: var(--warm-gray); line-height: 1.8; max-width: 580px; margin-bottom: 48px; }
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 80px; }
+.btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--espresso); color: var(--bg); padding: 16px 32px; border-radius: 100px; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: all 0.3s; letter-spacing: 0.02em; }
+.btn-primary:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(196,135,58,0.3); }
+.btn-primary .arrow { transition: transform 0.3s; }
+.btn-primary:hover .arrow { transform: translateX(4px); }
+.btn-secondary { display: inline-flex; align-items: center; gap: 10px; background: transparent; color: var(--espresso); padding: 16px 32px; border-radius: 100px; font-size: 0.9rem; font-weight: 500; text-decoration: none; border: 1.5px solid var(--border-strong); transition: all 0.3s; }
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+.hero-stats { display: flex; gap: 48px; flex-wrap: wrap; }
+.stat { display: flex; flex-direction: column; }
+.stat-num { font-family: 'Fraunces', serif; font-size: 2.4rem; font-weight: 500; color: var(--espresso); line-height: 1; margin-bottom: 6px; }
+.stat-num span { color: var(--accent); }
+.stat-label { font-size: 0.78rem; color: var(--warm-gray); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* INDUSTRY BAR */
+.industry-bar { background: var(--espresso); padding: 22px 48px; overflow: hidden; }
+.industry-inner { display: flex; gap: 0; animation: scroll-bar 28s linear infinite; white-space: nowrap; }
+.industry-inner:hover { animation-play-state: paused; }
+.industry-item { display: inline-flex; align-items: center; gap: 16px; padding: 0 40px; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; color: rgba(255,251,245,0.5); flex-shrink: 0; }
+.industry-item strong { color: rgba(255,251,245,0.9); }
+.industry-dot { width: 4px; height: 4px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+@keyframes scroll-bar { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* SECTION LAYOUT */
+section { padding: 100px 48px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.section-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.section-label::before { content: ''; width: 28px; height: 1.5px; background: var(--accent); }
+.section-title { font-family: 'Fraunces', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.15; color: var(--espresso); margin-bottom: 20px; }
+.section-title em { font-style: italic; color: var(--accent); }
+
+/* PROBLEM SECTION */
+.problem-section { background: var(--bg2); }
+.problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 60px; }
+.problem-list { display: flex; flex-direction: column; gap: 18px; }
+.problem-item { display: flex; gap: 16px; align-items: flex-start; padding: 20px 24px; background: var(--bg); border-radius: 12px; border: 1px solid var(--border); transition: all 0.3s; }
+.problem-item:hover { border-color: var(--accent); transform: translateX(6px); }
+.problem-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.problem-text strong { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; color: var(--espresso); }
+.problem-text p { font-size: 0.88rem; color: var(--warm-gray); line-height: 1.6; }
+.problem-visual { background: var(--espresso); border-radius: 20px; padding: 40px; position: relative; overflow: hidden; }
+.problem-visual::before { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; border-radius: 50%; background: rgba(196,135,58,0.12); }
+.problem-quote { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 300; font-style: italic; color: rgba(255,251,245,0.9); line-height: 1.5; margin-bottom: 32px; position: relative; z-index: 1; }
+.problem-quote::before { content: '"'; font-size: 5rem; color: var(--accent); opacity: 0.3; position: absolute; top: -20px; left: -10px; font-style: normal; line-height: 1; }
+.solution-label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; position: relative; z-index: 1; }
+.solution-text { font-size: 0.95rem; color: rgba(255,251,245,0.7); margin-top: 6px; position: relative; z-index: 1; }
+
+/* SERVICES */
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+.service-card { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 32px; transition: all 0.4s; position: relative; overflow: hidden; }
+.service-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transition: transform 0.4s; }
+.service-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(28,18,8,0.08); }
+.service-card:hover::after { transform: scaleX(1); }
+.service-icon { width: 48px; height: 48px; background: var(--accent-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 20px; }
+.service-name { font-weight: 600; font-size: 1rem; color: var(--espresso); margin-bottom: 10px; }
+.service-desc { font-size: 0.88rem; color: var(--warm-gray); line-height: 1.7; margin-bottom: 16px; }
+.service-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool-chip { font-size: 0.7rem; background: var(--bg2); color: var(--warm-gray); padding: 4px 10px; border-radius: 100px; font-weight: 500; }
+
+/* EXPERIENCE */
+.experience-section { background: var(--bg2); }
+.exp-timeline { margin-top: 60px; position: relative; }
+.exp-timeline::before { content: ''; position: absolute; left: 140px; top: 0; bottom: 0; width: 1px; background: var(--border-strong); }
+.exp-entry { display: grid; grid-template-columns: 140px 1fr; gap: 0; margin-bottom: 8px; }
+.exp-year { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 600; padding-top: 28px; padding-right: 32px; text-align: right; }
+.exp-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 28px 32px; margin-left: 40px; transition: all 0.3s; position: relative; }
+.exp-card::before { content: ''; position: absolute; left: -47px; top: 32px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--border-strong); }
+.exp-card:hover { border-color: var(--accent); box-shadow: 0 8px 32px rgba(28,18,8,0.07); }
+.exp-card:hover::before { border-color: var(--accent); background: var(--accent); }
+.exp-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+.exp-role { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 500; color: var(--espresso); }
+.exp-badge { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 100px; }
+.badge-pt { background: rgba(196,135,58,0.15); color: var(--accent-dark); }
+.badge-ft { background: rgba(28,18,8,0.08); color: var(--mocha); }
+.badge-sea { background: rgba(122,106,82,0.12); color: var(--warm-gray); }
+.exp-company { font-size: 0.88rem; color: var(--accent); font-weight: 500; margin-bottom: 14px; }
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.exp-bullets li { font-size: 0.85rem; color: var(--warm-gray); display: flex; gap: 10px; line-height: 1.6; }
+.exp-bullets li::before { content: '→'; color: var(--accent); flex-shrink: 0; font-size: 0.8rem; margin-top: 3px; }
+
+/* SKILLS */
+.skills-section { background: var(--espresso); }
+.skills-section .section-label { color: var(--accent); }
+.skills-section .section-title { color: var(--bg); }
+.skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 60px; }
+.skill-group { background: rgba(255,251,245,0.04); padding: 28px 24px; border: 1px solid rgba(255,251,245,0.08); border-radius: 3px; transition: all 0.3s; }
+.skill-group:hover { background: rgba(255,251,245,0.07); border-color: rgba(196,135,58,0.4); }
+.skill-group-name { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 16px; }
+.skill-items { display: flex; flex-wrap: wrap; gap: 7px; }
+.skill-item { font-size: 0.78rem; color: rgba(255,251,245,0.65); background: rgba(255,251,245,0.06); border: 1px solid rgba(255,251,245,0.1); padding: 5px 11px; border-radius: 100px; transition: all 0.3s; }
+.skill-item:hover { color: rgba(255,251,245,0.95); background: rgba(196,135,58,0.2); border-color: rgba(196,135,58,0.4); }
+
+/* PROCESS */
+.process-section { }
+.process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 60px; position: relative; }
+.process-steps::after { content: ''; position: absolute; top: 40px; left: 10%; right: 10%; height: 1px; background: linear-gradient(to right, transparent, var(--border-strong) 20%, var(--border-strong) 80%, transparent); z-index: 0; }
+.process-step { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 24px; position: relative; z-index: 1; }
+.step-num { width: 80px; height: 80px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; transition: all 0.4s; flex-shrink: 0; }
+.step-num:hover { background: var(--accent); border-color: var(--accent); }
+.step-num span { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 300; color: var(--espresso); transition: color 0.4s; }
+.step-num:hover span { color: #fff; }
+.step-name { font-weight: 600; font-size: 0.95rem; color: var(--espresso); margin-bottom: 8px; }
+.step-desc { font-size: 0.83rem; color: var(--warm-gray); line-height: 1.6; }
+
+/* ABOUT */
+.about-section { background: var(--bg2); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 60px; }
+.about-text p { color: var(--warm-gray); font-size: 0.95rem; line-height: 1.9; margin-bottom: 20px; }
+.about-text p strong { color: var(--espresso); font-weight: 600; }
+.edu-card { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 28px 32px; margin-bottom: 24px; }
+.edu-card-label { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+.edu-name { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 500; color: var(--espresso); margin-bottom: 4px; }
+.edu-degree { font-size: 0.88rem; color: var(--warm-gray); margin-bottom: 6px; }
+.edu-period { font-size: 0.78rem; color: var(--accent); font-weight: 500; }
+.cert-grid { display: flex; flex-direction: column; gap: 10px; }
+.cert-item { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; color: var(--warm-gray); padding: 12px 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; transition: all 0.3s; }
+.cert-item::before { content: '◆'; font-size: 0.45rem; color: var(--accent); flex-shrink: 0; }
+.cert-item:hover { border-color: var(--accent); color: var(--espresso); }
+
+/* CTA SECTION */
+.cta-section { background: var(--espresso); text-align: center; position: relative; overflow: hidden; }
+.cta-section::before { content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; border-radius: 50%; background: rgba(196,135,58,0.08); }
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(196,135,58,0.2); color: var(--accent-light); padding: 8px 18px; border-radius: 100px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 32px; }
+.cta-title { font-family: 'Fraunces', serif; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 300; color: var(--bg); line-height: 1.1; margin-bottom: 20px; }
+.cta-title em { font-style: italic; color: var(--accent); }
+.cta-sub { font-size: 1rem; color: rgba(255,251,245,0.6); line-height: 1.8; margin-bottom: 48px; }
+.cta-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 60px; }
+.btn-cta-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #fff; padding: 18px 38px; border-radius: 100px; font-size: 1rem; font-weight: 600; text-decoration: none; transition: all 0.3s; }
+.btn-cta-primary:hover { background: #d4973e; transform: translateY(-2px); box-shadow: 0 16px 48px rgba(196,135,58,0.4); }
+.btn-cta-outline { display: inline-flex; align-items: center; gap: 10px; background: transparent; color: rgba(255,251,245,0.8); padding: 18px 38px; border-radius: 100px; font-size: 1rem; font-weight: 500; text-decoration: none; border: 1.5px solid rgba(255,251,245,0.2); transition: all 0.3s; }
+.btn-cta-outline:hover { border-color: rgba(255,251,245,0.5); color: rgba(255,251,245,1); }
+.contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.contact-card { background: rgba(255,251,245,0.05); border: 1px solid rgba(255,251,245,0.1); border-radius: 14px; padding: 20px 24px; text-align: left; transition: all 0.3s; }
+.contact-card:hover { background: rgba(255,251,245,0.09); border-color: rgba(196,135,58,0.3); }
+.contact-card-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,251,245,0.4); margin-bottom: 6px; font-weight: 600; }
+.contact-card-value { font-size: 0.88rem; color: rgba(255,251,245,0.8); font-weight: 400; word-break: break-all; }
+.contact-card-value a { color: var(--accent); text-decoration: none; }
+.contact-card-value a:hover { text-decoration: underline; }
+
+/* FOOTER */
+footer { background: var(--espresso); border-top: 1px solid rgba(255,251,245,0.08); padding: 24px 48px; display: flex; justify-content: space-between; align-items: center; }
+footer p { font-size: 0.75rem; color: rgba(255,251,245,0.3); }
+
+/* ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  nav.scrolled { padding: 12px 24px; }
+  .hero { padding: 90px 24px 50px; }
+  section { padding: 70px 24px; }
+  .industry-bar { padding: 18px 24px; }
+  .problem-grid, .about-grid, .contact-cards { grid-template-columns: 1fr; gap: 40px; }
+  .services-grid { grid-template-columns: 1fr; gap: 16px; }
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-steps { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .process-steps::after { display: none; }
+  .exp-timeline::before { left: 20px; }
+  .exp-entry { grid-template-columns: 1fr; }
+  .exp-year { text-align: left; padding: 0 0 8px 52px; padding-top: 0; }
+  .exp-card { margin-left: 52px; }
+  .exp-card::before { left: -39px; }
+  footer { flex-direction: column; gap: 8px; text-align: center; padding: 20px 24px; }
+}
+@media (max-width: 580px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr; }
+  .hero-stats { gap: 28px; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav id="navbar">
+  <div class="nav-logo">Katrina <span>Dimpoy</span></div>
+  <a href="mailto:athinadimpy@gmail.com" class="nav-cta">Hire Me →</a>
+</nav>
+
+<!-- HERO -->
+<section style="padding:0">
+<div class="hero">
+  <div class="hero-tag">Available for New Clients</div>
+  <h1 class="hero-headline">
+    Your <em>operations</em> handled.<br>
+    Your time — reclaimed.
+  </h1>
+  <p class="hero-sub">I'm Katrina, a Virtual Assistant & Operations Pro who takes the chaos out of your back office — so you can focus on what actually moves the needle.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Let's Work Together <span class="arrow">→</span></a>
+    <a href="#experience" class="btn-secondary">See My Work</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">2<span>+</span></div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label">Roles Completed</div></div>
+    <div class="stat"><div class="stat-num">30<span>+</span></div><div class="stat-label">Tools Mastered</div></div>
+    <div class="stat"><div class="stat-num">4</div><div class="stat-label">Industries Served</div></div>
+  </div>
+</div>
+</section>
+
+<!-- INDUSTRY BAR -->
+<div class="industry-bar">
+  <div class="industry-inner" id="ticker">
+    <span class="industry-item"><span class="industry-dot"></span><strong>Publishing</strong> JT Publishing House</span>
+    <span class="industry-item"><span class="industry-dot"></span><strong>Technology</strong> LONDA Technology</span>
+    <span class="industry-item"><span class="industry-dot"></span><strong>Construction</strong> Reddog Construction</span>
+    <span class="industry-item"><span class="industry-dot"></span><strong>Solar Energy</strong> SolCal Energy Solutions</span>
+    <span class="industry-item"><span class="industry-dot"></span><strong>Education</strong> JP-NETWORK English Corp</span>
+    <span class="industry-item"><span class="industry-dot"></span><strong>Telecom</strong> iBCom Telecommunications</span>
+    <span class="industry-item"><span class="industry-dot"></span><strong>Publishing</strong> JT Publishing House</span>
+    <span class="industry-item"><span class="industry-dot"></span><strong>Technology</strong> LONDA Technology</span>
+    <span class="industry-item"><span class="industry-dot"></span><strong>Construction</strong> Reddog Construction</span>
+    <span class="industry-item"><span class="industry-dot"></span><strong>Solar Energy</strong> SolCal Energy Solutions</span>
+    <span class="industry-item"><span class="industry-dot"></span><strong>Education</strong> JP-NETWORK English Corp</span>
+    <span class="industry-item"><span class="industry-dot"></span><strong>Telecom</strong> iBCom Telecommunications</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem-section">
+<div class="container">
+  <div class="section-label reveal">The Reality</div>
+  <h2 class="section-title reveal reveal-delay-1">Sound familiar?</h2>
+  <div class="problem-grid">
+    <div class="problem-list">
+      <div class="problem-item reveal reveal-delay-1">
+        <div class="problem-icon">📧</div>
+        <div class="problem-text"><strong>Inbox overload every morning</strong><p>Hundreds of unread emails, follow-ups slipping through the cracks, clients waiting on replies.</p></div>
+      </div>
+      <div class="problem-item reveal reveal-delay-2">
+        <div class="problem-icon">📅</div>
+        <div class="problem-text"><strong>Calendar chaos & missed deadlines</strong><p>Double-bookings, no-shows, and losing track of who needs what by when.</p></div>
+      </div>
+      <div class="problem-item reveal reveal-delay-3">
+        <div class="problem-icon">📊</div>
+        <div class="problem-text"><strong>Reports & data always behind</strong><p>Manual entries piling up, outdated spreadsheets, and no clear picture of your numbers.</p></div>
+      </div>
+      <div class="problem-item reveal reveal-delay-4">
+        <div class="problem-icon">🔄</div>
+        <div class="problem-text"><strong>Wearing too many hats</strong><p>You're the CEO, the admin, the scheduler, AND the follow-up person. It's exhausting.</p></div>
+      </div>
+    </div>
+    <div class="problem-visual reveal reveal-delay-2">
+      <div class="problem-quote">You didn't build your business to spend all day on admin work.</div>
+      <div class="solution-label">✦ That's where I come in</div>
+      <div class="solution-text">I handle the operations, so you can lead with clarity.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section>
+<div class="container">
+  <div class="section-label reveal">What I Do</div>
+  <h2 class="section-title reveal reveal-delay-1">Services built for <em>busy founders</em></h2>
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">🗂️</div>
+      <div class="service-name">Administrative Support</div>
+      <div class="service-desc">Email management, calendar scheduling, document preparation, and keeping your day-to-day operations running smoothly.</div>
+      <div class="service-tools">
+        <span class="tool-chip">Google Workspace</span><span class="tool-chip">Notion</span><span class="tool-chip">Asana</span><span class="tool-chip">Calendly</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">⚙️</div>
+      <div class="service-name">Operations Management</div>
+      <div class="service-desc">Project tracking, task delegation, vendor coordination, onboarding documentation, and process optimization.</div>
+      <div class="service-tools">
+        <span class="tool-chip">ClickUp</span><span class="tool-chip">HubSpot</span><span class="tool-chip">GoHighLevel</span><span class="tool-chip">Clockify</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">📈</div>
+      <div class="service-name">Reporting & Data</div>
+      <div class="service-desc">Daily, weekly, and monthly performance reports, data entry, CRM updates, lead management, and payroll tracking.</div>
+      <div class="service-tools">
+        <span class="tool-chip">Excel</span><span class="tool-chip">Google Sheets</span><span class="tool-chip">DealMachine</span><span class="tool-chip">PandaDoc</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">🤝</div>
+      <div class="service-name">Client Relations</div>
+      <div class="service-desc">Client follow-ups, invoice tracking, meeting coordination, and being the first point of contact your clients love.</div>
+      <div class="service-tools">
+        <span class="tool-chip">Zoom</span><span class="tool-chip">Slack</span><span class="tool-chip">Gmail</span><span class="tool-chip">Loom</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">🎨</div>
+      <div class="service-name">Content & Creative</div>
+      <div class="service-desc">Branded materials, social content support, document design, and keeping your brand presentation consistent.</div>
+      <div class="service-tools">
+        <span class="tool-chip">Canva</span><span class="tool-chip">Buffer</span><span class="tool-chip">Google Drive</span><span class="tool-chip">Dropbox</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">🏗️</div>
+      <div class="service-name">Industry-Specific VA</div>
+      <div class="service-desc">Specialized support for construction bids, publishing submissions, energy sales, and technical industries.</div>
+      <div class="service-tools">
+        <span class="tool-chip">Buildertrend</span><span class="tool-chip">IngramSpark</span><span class="tool-chip">GoHighLevel</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience-section" id="experience">
+<div class="container">
+  <div class="section-label reveal">Track Record</div>
+  <h2 class="section-title reveal reveal-delay-1">Where I've <em>delivered</em> results</h2>
+  <div class="exp-timeline">
+
+    <div class="exp-entry reveal">
+      <div class="exp-year">Aug 2025<br>Present</div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-role">Operation Associate</div>
+          <span class="exp-badge badge-pt">Part Time</span>
+        </div>
+        <div class="exp-company">JT Publishing House</div>
+        <ul class="exp-bullets">
+          <li>Managed CEO's email & calendar including scheduling and booking appointments</li>
+          <li>Organized, uploaded, and maintained documents in Google Drive</li>
+          <li>Updated and assigned tasks in Asana to track project progress and deadlines</li>
+          <li>Followed up with clients, managed invoices, and created branded materials in Canva</li>
+          <li>Maintained detailed records for IngramSpark, Kindle, copyright, and LCCN submissions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-entry reveal reveal-delay-1">
+      <div class="exp-year">Aug 2025<br>Jan 2026</div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-role">Administrative Assistant</div>
+          <span class="exp-badge badge-ft">Full Time</span>
+        </div>
+        <div class="exp-company">LONDA Technology</div>
+        <ul class="exp-bullets">
+          <li>Travel, research, and booking assistance</li>
+          <li>Daily performance monitoring and team coordination</li>
+          <li>Prepared documents and weekly/monthly reports</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-entry reveal reveal-delay-2">
+      <div class="exp-year">Sep 2025<br>Dec 2025</div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-role">Virtual Assistant — Construction</div>
+          <span class="exp-badge badge-ft">Full Time</span>
+        </div>
+        <div class="exp-company">Reddog Construction & Maintenance</div>
+        <ul class="exp-bullets">
+          <li>Managed and coordinated the bid process for federal and local construction contracts</li>
+          <li>Gathered, organized, and prepared bid documents, templates, forms, and compliance paperwork</li>
+          <li>Researched bid opportunities, tracked all project deadlines, and kept team accountable</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-entry reveal">
+      <div class="exp-year">Oct 2024<br>Apr 2026</div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-role">Virtual Assistant</div>
+          <span class="exp-badge badge-pt">Part Time</span>
+        </div>
+        <div class="exp-company">SolCal Energy Solutions</div>
+        <ul class="exp-bullets">
+          <li>Prepared daily, weekly, and monthly performance and payroll reports</li>
+          <li>Managed appointments, leads, and sales pipeline in GoHighLevel</li>
+          <li>Generated and formatted leads using DealMachine and uploaded to dialer</li>
+          <li>Reviewed applicants and facilitated onboarding documentation</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-entry reveal reveal-delay-1">
+      <div class="exp-year">Sep 2022<br>Jan 2024</div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-role">ESL Teacher</div>
+          <span class="exp-badge badge-pt">Part Time</span>
+        </div>
+        <div class="exp-company">JP-NETWORK English Corp</div>
+        <ul class="exp-bullets">
+          <li>Taught English grammar, vocabulary, pronunciation, reading, writing, and listening</li>
+          <li>Conducted classes via Zoom; uploaded recordings to Dropbox</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section">
+<div class="container">
+  <div class="section-label reveal">Toolkit</div>
+  <h2 class="section-title reveal reveal-delay-1">Tools I work with <em>daily</em></h2>
+  <div class="skills-grid">
+    <div class="skill-group reveal reveal-delay-1">
+      <div class="skill-group-name">Productivity & Office</div>
+      <div class="skill-items">
+        <span class="skill-item">Microsoft Excel</span><span class="skill-item">Word</span><span class="skill-item">PowerPoint</span><span class="skill-item">Teams</span><span class="skill-item">Google Workspace</span><span class="skill-item">Sheets</span><span class="skill-item">Docs</span><span class="skill-item">Notion</span>
+      </div>
+    </div>
+    <div class="skill-group reveal reveal-delay-2">
+      <div class="skill-group-name">Project & Operations</div>
+      <div class="skill-items">
+        <span class="skill-item">Asana</span><span class="skill-item">ClickUp</span><span class="skill-item">GoHighLevel</span><span class="skill-item">Buildertrend</span><span class="skill-item">HubSpot</span><span class="skill-item">Clockify</span><span class="skill-item">DealMachine</span><span class="skill-item">PandaDoc</span>
+      </div>
+    </div>
+    <div class="skill-group reveal reveal-delay-3">
+      <div class="skill-group-name">Communication</div>
+      <div class="skill-items">
+        <span class="skill-item">Zoom</span><span class="skill-item">Slack</span><span class="skill-item">WhatsApp</span><span class="skill-item">Gmail</span><span class="skill-item">Google Meet</span><span class="skill-item">Calendly</span><span class="skill-item">Loom</span><span class="skill-item">Videoask</span>
+      </div>
+    </div>
+    <div class="skill-group reveal reveal-delay-4">
+      <div class="skill-group-name">Creative & Content</div>
+      <div class="skill-items">
+        <span class="skill-item">Canva</span><span class="skill-item">Buffer</span><span class="skill-item">ChatGPT</span><span class="skill-item">Google Drive</span><span class="skill-item">Dropbox</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PROCESS -->
+<section>
+<div class="container">
+  <div class="section-label reveal">How It Works</div>
+  <h2 class="section-title reveal reveal-delay-1">From chaos to <em>clarity</em> in 4 steps</h2>
+  <div class="process-steps">
+    <div class="process-step reveal reveal-delay-1">
+      <div class="step-num"><span>01</span></div>
+      <div class="step-name">Discovery Call</div>
+      <div class="step-desc">We jump on a call to understand your pain points, tools, and what you need off your plate.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="step-num"><span>02</span></div>
+      <div class="step-name">Scope & Plan</div>
+      <div class="step-desc">I outline exactly what I'll handle, the tools we'll use, and how we'll measure success together.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="step-num"><span>03</span></div>
+      <div class="step-name">Onboard & Execute</div>
+      <div class="step-desc">Quick onboarding, access set up, and I get to work — keeping you updated every step of the way.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-4">
+      <div class="step-num"><span>04</span></div>
+      <div class="step-name">Report & Optimize</div>
+      <div class="step-desc">Regular check-ins, progress reports, and continuous improvements so things keep getting better.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section">
+<div class="container">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="section-label" style="margin-bottom:16px">About Me</div>
+      <h2 class="section-title" style="margin-bottom:28px">The person behind <em>the work</em></h2>
+      <p>I'm Katrina Dimpoy, a Virtual Assistant and Operations Professional based in Bayombong, Nueva Vizcaya, Philippines. I hold a <strong>Bachelor of Science in Forestry</strong> from Nueva Vizcaya State University — which might sound unexpected, but it's given me a sharp eye for systems, precision, and getting things done in complex environments.</p>
+      <p>I've supported businesses across publishing, technology, construction, and solar energy — managing everything from federal bid processes to CEO calendars to full sales pipelines. I don't just complete tasks; I <strong>own the process</strong> and make sure nothing falls through the cracks.</p>
+      <p>I'm fluent in <strong>English</strong> and a native <strong>Filipino</strong> speaker, comfortable working across time zones, and always available when it matters most.</p>
+      <a href="mailto:athinadimpy@gmail.com" class="btn-primary" style="margin-top:12px; width:fit-content">Let's connect →</a>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="edu-card">
+        <div class="edu-card-label">Education</div>
+        <div class="edu-name">Nueva Vizcaya State University</div>
+        <div class="edu-degree">Bachelor of Science in Forestry</div>
+        <div class="edu-period">Aug 2019 – Jul 2025</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-card-label">Certifications & Training</div>
+        <div class="cert-grid">
+          <div class="cert-item">TEFL Certification</div>
+          <div class="cert-item">Outsource Doers Digital Marketing Certificate</div>
+          <div class="cert-item">Buildertrend Certificate</div>
+          <div class="cert-item">Outsource Doers VA Training</div>
+          <div class="cert-item">IQOR Call Center Training</div>
+          <div class="cert-item">Linkserve Solutions Call Center Training</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+<div class="container">
+  <div class="cta-inner">
+    <div class="cta-tag reveal">✦ Open to New Opportunities</div>
+    <h2 class="cta-title reveal reveal-delay-1">Ready to get your <em>time back?</em></h2>
+    <p class="cta-sub reveal reveal-delay-2">Whether you need a few hours a week or a full-time operations partner — let's figure out what works for you. No pressure, just a conversation.</p>
+    <div class="cta-actions reveal reveal-delay-3">
+      <a href="mailto:athinadimpy@gmail.com" class="btn-cta-primary">Send Me an Email →</a>
+      <a href="tel:+639651431270" class="btn-cta-outline">📞 Schedule a Call</a>
+    </div>
+    <div class="contact-cards reveal reveal-delay-4">
+      <div class="contact-card">
+        <div class="contact-card-label">Email</div>
+        <div class="contact-card-value"><a href="mailto:athinadimpy@gmail.com">athinadimpy@gmail.com</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-label">Phone / WhatsApp</div>
+        <div class="contact-card-value">+63 965 143 1270<br>+63 969 295 3092</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-label">Location</div>
+        <div class="contact-card-value">Bayombong, Nueva Vizcaya<br>Philippines 🇵🇭</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <p>© 2026 Katrina Dimpoy. All rights reserved.</p>
+  <p>Available for remote work worldwide.</p>
+</footer>
+
+<script>
+const bar = document.getElementById('progress-bar');
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const total = document.body.scrollHeight - window.innerHeight;
+  bar.style.width = (scrolled / total * 100) + '%';
+  if (scrolled > 60) { nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
+});
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
